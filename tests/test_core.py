@@ -19,6 +19,10 @@ class ConstraintTest(unittest.TestCase):
         for line in ('must be short', 'Never mention names', 'only return JSON'):
             self.assertTrue(is_constraint(line))
 
+    def test_extended_vocabulary(self):
+        for line in ('at least two examples', 'no more than 50 words'):
+            self.assertTrue(is_constraint(line))
+
     def test_plain_instruction(self):
         self.assertFalse(is_constraint('Use a friendly tone'))
 
